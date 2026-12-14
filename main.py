@@ -1,4 +1,15 @@
 
+from man_hinh_bep import (
+    make_board,
+    add_order,
+    finish,
+    bench_window,
+    SCREEN_SIZE,
+    SIZES,
+    show_menu
+)
+
+
 def main():
     board = make_board()
 
@@ -7,17 +18,14 @@ def main():
         choice = input("Chọn chức năng (1-5): ")
 
         try:
-            # Chức năng 1: Xem màn hình bếp.
             if choice == "1":
                 for code, item in board.orders:
                     print(f"{code} | {item}")
 
                 print(f"Đang hiện {len(board.orders)}/{SCREEN_SIZE} đơn")
 
-            # Chức năng 2: Thêm đơn mới.
             elif choice == "2":
                 item = input("Món: ")
-
                 order, removed_order = add_order(board, item)
 
                 print(f"Đã thêm {order[0]}: {order[1]}.")
@@ -25,15 +33,12 @@ def main():
                 if removed_order is not None:
                     print(f"{removed_order[0]} rời màn hình.")
 
-            # Chức năng 3: Bếp làm xong đơn.
             elif choice == "3":
                 code = input("Mã đơn: ")
-
                 order = finish(board, code)
 
                 print(f"Đã hoàn thành {order[0]}: {order[1]}.")
 
-            # Chức năng 4: Đo ba cách giữ N phần tử gần nhất.
             elif choice == "4":
                 results = bench_window(SIZES)
 
@@ -45,12 +50,10 @@ def main():
                         f"{slice_time:.1f} | {deque_time:.1f}"
                     )
 
-            # Chức năng 5: Thoát chương trình.
             elif choice == "5":
                 print("Đã thoát chương trình.")
                 break
 
-            # Lựa chọn menu không hợp lệ.
             else:
                 print("Lỗi: Vui lòng chọn từ 1 đến 5.")
 
